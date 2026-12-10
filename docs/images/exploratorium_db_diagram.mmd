@@ -13,6 +13,8 @@ erDiagram
     INTEGER object_id PK, FK
     TEXT lang_code PK, FK
     TEXT label UK
+    TEXT title
+    TEXT description
   }
 
   attribute_desc {
@@ -52,6 +54,8 @@ erDiagram
   object {
     INTEGER object_id PK
     TEXT code UK
+    TEXT reference
+    INTEGER year
   }
 
   context {
