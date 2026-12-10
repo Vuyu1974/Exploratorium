@@ -30,11 +30,10 @@ choose the project with the `PROJECT` variable:
 
 ```sh
 scripts/new_project.sh «name»           # create projects/«name»/ (-c copies the data too, -s picks the source project)
+PROJECT=«name» scripts/ods2db.sh        # optional: load the database from the project's .ods file
+PROJECT=«name» scripts/db_dump.sh       # save database changes back to projects/«name»/data.sql
 PROJECT=«name» scripts/init.sh          # create the database from its data.sql, then build the whole site
 PROJECT=«name» scripts/build.sh         # rebuild the site after edits
-PROJECT=«name» scripts/db_dump.sh       # save database changes back to projects/«name»/data.sql
-PROJECT=«name» scripts/ods2db.sh        # optional: load the database from the project's .ods file
-PROJECT=«name» scripts/deploy.sh        # upload the site
 scripts/commands/http-server.command    # serve site/ at http://127.0.0.1:8080/
 ```
 
