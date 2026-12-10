@@ -113,8 +113,7 @@ function require_inkscape {
 }
 
 # The site directory mixes generated files with hand-maintained ones
-# that are tracked in git (.htaccess, cmm/, db/,
-# gravity-tree/{style.css,config.js,fonts}).
+# that are tracked in git (.htaccess, cmm/, db/).
 # The generators never create those, so if SITEDIR is emptied or
 # recreated they would be lost. Restore any tracked file that is
 # missing from the working tree. Files that exist but were modified

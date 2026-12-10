@@ -44,6 +44,16 @@ EOF
     echo
 }
 
+# Spreadsheet column letter of a 1-based column number (32 -> AF).
+function col_letter {
+    local n=$1 s=
+    while ((n > 0)); do
+	s=$(printf "\\$(printf %o $(( (n - 1) % 26 + 65 )))")$s
+	n=$(( (n - 1) / 26 ))
+    done
+    echo "$s"
+}
+
 function contexts2cat {
     echo "attribute_id|context_id" > cat_attribute_context.psv
     echo "object_id|attribute_id|context_id" > cat_object_attribute.psv
@@ -62,18 +72,30 @@ function contexts2cat {
       fi
 
 	    # First element will be ignored during iterations:
-	    local attr_ids=(999)
+	    local attr_ids=(999) labels=(999)
 	    IFS=\| attr_ids+=($(sed -n '2p' "$psv" | cut -f12- -d\|))
+	    IFS=\| labels+=($(sed -n '11p' "$psv" | cut -f12- -d\|))
 	    for ((i=1; i < ${#attr_ids[@]}; i++)); do
+		if [[ ! ${attr_ids[$i]} =~ ^[0-9]+$ ]]; then
+		    echo "$0: Sheet ${psv%.*}, column $(col_letter $((i + 11))) ('${labels[$i]}'): attribute id is '${attr_ids[$i]}' (label not in cat_attribute?); column skipped" >&2
+		    attr_ids[$i]=
+		    continue
+		fi
 		echo "${attr_ids[$i]}|$context_id"
 	    done >> cat_attribute_context.psv
 
+	    local row=11
 	    sed -n '12,${s/^[ |]\+//;p}' "$psv" | cut -f1,9- -d\| |
 		while IFS=\| read -r -a data; do
+		    let row++
 		    local object_id=${data[0]}
+		    if [[ ! $object_id =~ ^[0-9]+$ ]]; then
+			echo "$0: Sheet ${psv%.*}, row $row: object id is '$object_id' (object not in cat_object?); row skipped" >&2
+			continue
+		    fi
 		    echo "$object_id|$context_id" >> cat_object_context.psv
 		    for ((i=1; i < ${#data[@]}; i++)); do
-			if [ "${data[$i]}" = 1 ]; then
+			if [ "${data[$i]}" = 1 ] && [ -n "${attr_ids[$i]}" ]; then
 			    echo "$object_id|${attr_ids[$i]}|$context_id"
 			fi
 		    done

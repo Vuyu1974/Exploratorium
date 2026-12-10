@@ -1229,10 +1229,13 @@ Invocation:
 ##### gen_gravitytree.sh
 
 This is a bespoke script written to convert the resources in the
-[`gravity-tree`](gravity-tree) directory into the web-friendly version
-that goes to [`$SITE_DIR/gravity-tree`](site/gravity-tree). It
-requires Inkscape and Imagemagick 6.q16 (see [Installation
-Observations](#observations).
+project's `gravity-tree` directory (`projects/Theories/gravity-tree`)
+into the web-friendly version that goes to `$SITEDIR/gravity-tree`.
+Projects without that directory skip it. The Inkscape export
+`gravity-tree.svg` is kept in the project directory and only
+regenerated when `GravityTree2024Fotos.svg` is newer, so Inkscape is
+only needed then; Imagemagick 6.q16 is always needed (see
+[Installation Observations](#observations)).
 
 Invocation:
 

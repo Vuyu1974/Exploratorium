@@ -8,7 +8,7 @@ require_sqlite "$DBDSN"
 
 ensure_static_files
 
-#"$SCRIPTDIR"/gen_gravitytree.sh
+"$SCRIPTDIR"/gen_gravitytree.sh || exit 1
 
 ttdir="$TTDIR"
 gen_pages=$(realpath -s --relative-to="$ttdir" "$SCRIPTDIR"/gen_pages.pl)

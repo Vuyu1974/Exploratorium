@@ -1,8 +1,5 @@
+/site/gravity-tree/
 /site/*.html
-/site/gravity-tree/Authors/
-/site/gravity-tree/Blur/
-/site/gravity-tree/*.html
-/site/gravity-tree/gravity-tree.svg
 /site/theories/*/*/index.html
 /site/theories/*/*/lattice.json
 /site/theories/*/*/attr_class_desc.csv
